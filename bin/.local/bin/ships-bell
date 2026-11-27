@@ -9,11 +9,18 @@
 #   8 bells – Morning (4:00)
 #   8 bells – Forenoon (8:00)
 #   8 bells – Afternoon (12:00)
-#   8 bells – 1st Dog (16:00)
-#   4 bells - 2nd Dog (18:00)
+#   8 bells – First Dog (16:00)
+#   4 bells - Second Dog (18:00)
 #   4 bells - First (20:00)
 #
-# even though those bells are of the previous watch
+# even though those bells are of the previous watch.
+#
+# three commands:
+#
+#   ships-bell daemon - for init/service system. tested with systemd and openrc. 
+#   ships-bell notify - requires libnotify and a notification daemon. tested
+#       with mako.
+#   ships-bell status - pure text output, good for a WM status bar.
 
 BELL_SOUND="/usr/share/sounds/freedesktop/stereo/bell.oga"
 

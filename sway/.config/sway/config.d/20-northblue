@@ -57,3 +57,4 @@ assign [class="steam"]															$ws9
 assign [class="Minecraft Launcher"]							    $ws9
 assign [app_id="org.kde.kdeconnect.app"]						$ws9
 assign [app_id="vesktop"]														$ws9
+assign [app_id="dev.vencord.Vesktop"]               $ws9

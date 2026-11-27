@@ -26,6 +26,10 @@ export BROWSER=qutebrowser
 export EDITOR="vim"
 export VISUAL="vim"
 
+# input
+export XMODIFIERS=@im=fcitx
+export QT_IM_MODULE=fcitx
+
 # libraries
 export GNUPGHOME=$XDG_DATA_HOME/gpg
 

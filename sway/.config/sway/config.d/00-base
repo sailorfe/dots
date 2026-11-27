@@ -24,6 +24,7 @@ set $menu bemenu-custom
 exec $term
 exec emacsclient -c
 exec swaybar
+exec fcitx5 -d
 
 # -*- flatpak hell -*-
 

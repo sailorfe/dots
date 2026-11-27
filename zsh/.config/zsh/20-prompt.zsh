@@ -1,9 +1,9 @@
-FG_TIME=$COLOR_MAGENTA
-FG_DIR=$COLOR_WHITE
-FG_VENV=$COLOR_BRIGHT_CYAN
-FG_GIT=$COLOR_BRIGHT_MAGENTA
-FG_HG=$COLOR_BRIGHT_BLUE
-FG_GLYPH=$COLOR_MAGENTA
+FG_TIME="$COLOR_ACCENT"
+FG_DIR="$COLOR_WHITE"
+FG_VENV="$COLOR_BRIGHT_CYAN"
+FG_GIT="$COLOR_BRIGHT_ACCENT"
+FG_HG="$COLOR_BRIGHT_BLUE"
+FG_GLYPH="$COLOR_ACCENT"
 NEWLINE=$'\n'
 
 # helper for colors
@@ -45,7 +45,12 @@ set_prompt() {
   current_dir="%F{$FG_DIR}%2~%f"
   gitinfo=$(git_info)
   hginfo=$(hg_info)
-  fun_glyph=" %F{$FG_GLYPH}%f "
+
+  if [ $(logname) = "sailorfe"  ]; then
+      fun_glyph=" %F{$FG_GLYPH}█▓▒░%f "
+  else
+      fun_glyph=" %F{$FG_GLYPH}➝%f "
+  fi
 
   PROMPT="$NEWLINE${venv}${clock}${current_dir}${gitinfo}${hginfo}${fun_glyph}"
 }

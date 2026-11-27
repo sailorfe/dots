@@ -15,7 +15,7 @@ render() {
 }
 
 if [ "$#" -eq 0 ]; then
-  set -- --bemenu --foot --sway --swaylock --mako --x --zathura
+  set -- --foot --sway --swaylock --mako --x --zathura
   ARGS_GIVEN=false
 else
   ARGS_GIVEN=true
@@ -23,10 +23,6 @@ fi
 
 while [[ "$#" -gt 0 ]]; do
   case $1 in
-    --bemenu)
-      render bemenu ~/.config/bemenu/template.sh ~/.config/bemenu/args.sh
-      shift
-      ;;
     --foot)
       render foot ~/.config/foot/template.ini ~/.config/foot/foot.ini
       shift
