@@ -28,11 +28,11 @@ call plug#begin(data_dir . '/plugged')
     Plug 'tpope/vim-surround'
     Plug 'sheerun/vim-polyglot'
     Plug 'https://codeberg.org/turysaz/vim-zenmode.git'
-    Plug 'ssh://egghead/home/vcs/repos/git/ulti.git', { 'rtp': 'extras/vim', 'as': 'ulti' }
-    Plug 'ssh://egghead/home/vcs/repos/git/kamakura.git', { 'rtp': 'extras/vim', 'as': 'kamakura' }
-    Plug 'ssh://egghead/home/vcs/repos/git/perona.nvim.git', { 'rtp': 'extras/vim', 'as': 'perona' }
-    Plug 'ssh://egghead/home/vcs/repos/git/luna.nvim.git', { 'rtp': 'extras/vim', 'as': 'luna' }
-    Plug 'ssh://egghead/home/vcs/repos/git/moonqueen.nvim.git', { 'rtp': 'extras/vim', 'as': 'moonqueen' }
+    Plug 'egghead:repos/git/ulti.git', { 'rtp': 'extras/vim', 'as': 'ulti' }
+    Plug 'egghead:repos/git/kamakura.git', { 'rtp': 'extras/vim', 'as': 'kamakura' }
+    Plug 'egghead:repos/git/perona.nvim.git', { 'rtp': 'extras/vim', 'as': 'perona' }
+    Plug 'egghead:repos/git/luna.nvim.git', { 'rtp': 'extras/vim', 'as': 'luna' }
+    Plug 'egghead:repos/git/moonqueen.nvim.git', { 'rtp': 'extras/vim', 'as': 'moonqueen' }
 call plug#end()
 
 " == editing =======================
