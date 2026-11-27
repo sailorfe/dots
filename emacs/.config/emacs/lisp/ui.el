@@ -84,6 +84,11 @@
   "Disable line numbers."
   (display-line-numbers-mode -1))
 
+;; --- web -------------------------------------------------------------
+
+(setq browse-url-browser-function 'browse-url-generic
+      browse-url-generic-program "qutebrowser")
+
 ;; --- mode hooks -------------------------------------------------------
 
 (add-hook 'doc-view-mode-hook #'sailorfe/disable-line-numbers)
@@ -160,10 +165,16 @@
 
 ;; --- themes -----------------------------------------------------------
 
+(add-to-list 'load-path "~/p/lisp/ultramarine")
+
+(use-package ultramarine
+  :straight nil
+  :no-require t)
+
 ;; locally developed
 (dolist (path '("~/p/lisp/kamakura"
                 "~/p/lisp/ulti"
-                "~/p/lua/perona.nvim/extras/emacs"))
+                "~/p/lisp/perona.el"))
   (when (file-exists-p path)
     (add-to-list 'load-path path)
     (add-to-list 'custom-theme-load-path path)))
@@ -185,7 +196,7 @@
   :straight (luna
              :type git
              :host nil
-             :repo "ssh://egghead/home/vcs/repos/git/luna.nvim.git"
+             :repo "egghead:repos/git/luna.nvim.git"
              :files ("extras/emacs/*.el"))
   :no-require t
   :config
@@ -195,7 +206,7 @@
   :straight (moonqueen
              :type git
              :host nil
-             :repo "ssh://egghead/home/vcs/repos/git/moonqueen.nvim.git"
+             :repo "egghead:repos/git/moonqueen.nvim.git"
              :files ("extras/emacs/*.el"))
   :no-require t
   :config
