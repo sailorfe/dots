@@ -148,7 +148,7 @@
     (with-selected-frame (or frame (selected-frame))
       (set-frame-font
        (pcase (system-name)
-         ("thousandsunny" "Rec Mono Casual-11")
+         ("thousandsunny" "Cozette-11")
          (_               "Cozette-20"))
        nil t)
       (dolist (font '("3270 Nerd Font" "nerd-icons"))

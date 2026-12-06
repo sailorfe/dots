@@ -122,8 +122,8 @@
          (file ,(expand-file-name "knitting.org" org-directory))
          "* PROG %?\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: \n:YARN: \n:END:")
 
-        ("m"
-         entry "lunation ☽"
+        ("m" "lunation ☽"
+         entry
          (file+headline ,(expand-file-name "health.org" org-directory) "🌖")
          "* %<%Y-%m-%d>\n:PROPERTIES:\n:START:%u\n:END:\n:")
 
