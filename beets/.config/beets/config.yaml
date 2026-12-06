@@ -1,14 +1,28 @@
-directory: ~/m/mus
-library: ~/m/mus/lib.db
+directory: /srv/media/mus
+library: /srv/media/mus/library.db
 
-asciify_paths: yes
+asciify_paths: no
 
 plugins:
   - fetchart
   - musicbrainz
+  - duplicates
+  - edit
+  - permissions
 
 fetchart:
   auto: yes
 
 musicbrainz:
   searchlimit: 20
+
+import:
+  move: yes
+  write: yes
+  log: ~/.local/state/beets/import.log
+  quiet_fallback: skip
+
+permissions:
+  file: 664
+  dir: 2775
+
