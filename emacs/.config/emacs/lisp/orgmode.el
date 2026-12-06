@@ -7,16 +7,32 @@
   :straight (:type built-in)
   :ensure t
   :init
-  (setq org-directory "~/d/org")
+  (setq org-directory (expand-file-name "~/d/org/"))
 
   :config
   (setq org-agenda-files (list org-directory))
+
 
   (setq org-default-notes-file
         (expand-file-name "inbox.org" org-directory))
 
   (setq org-refile-targets
-        '((org-agenda-files :maxlevel . 3))))
+        `((,(expand-file-name "tasks.org" org-directory) :maxlevel . 2)
+          (,(expand-file-name "foss.org" org-directory) :maxlevel . 2)
+          (,(expand-file-name "midheaven.org" org-directory) :maxlevel . 2)
+          (,(expand-file-name "draft.org" org-directory) :maxlevel . 2)
+          (,(expand-file-name "knitting.org" org-directory) :maxlevel . 2)
+          (,(expand-file-name "reference.org" org-directory) :maxlevel . 1)
+          (,(expand-file-name "health.org" org-directory) :maxlevel . 1)
+          (,(expand-file-name "calendar.org" org-directory) :maxlevel . 1)))
+
+  ;; Show file name in the completion list
+  (setq org-refile-use-outline-path 'file)
+  ;; Needed for completion frameworks (vertico, ivy, helm) to complete the path in one go
+  (setq org-outline-path-complete-in-steps nil)
+  ;; Allow creating new parent headings on the fly
+  (setq org-refile-allow-creating-parent-nodes 'confirm)
+  )
 
 ;; keybindings
 (global-set-key (kbd "C-c a") #'org-agenda)
@@ -81,45 +97,40 @@
         ("VOID" . sailorfe-org-todo-void)))
 
 (setq org-capture-templates
-      `(("t" "Todo"
+      `(("t" "task ♂"
          entry
-         (file org-default-notes-file)
-         "* TODO %?\n%U\n")
+         (file ,(expand-file-name "tasks.org" org-directory))
+         "* TODO %?\n%U\n%a\n")
 
-        ("h" "Habit"
+        ("h" "recurring ♀"
          entry
-         (file ,(expand-file-name "personal.org" org-directory))
-         (headline "routines")
+         (file ,org-default-notes-file)
          "* TODO %?\n%U\n\n:PROPERTIES:\n:STYLE: habit\n:END:")
 
-        ("n" "Quick note"
+        ("n" "quick note ☿"
          entry
-         (file org-default-notes-file)
-         "* %U %?\n")
+         (file ,org-default-notes-file)
+         "* %U %?\n%a\n")
 
-        ("e" "Event"
+        ("e" "event ♃"
          entry
          (file ,(expand-file-name "calendar.org" org-directory))
          "* %?\nSCHEDULED: %^T\n")
 
-        ("k" "Knitting project"
+        ("k" "knitting ♄"
          entry
          (file ,(expand-file-name "knitting.org" org-directory))
          "* PROG %?\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: \n:YARN: \n:END:")
 
-        ("p" "Protein"
+        ("m" "lunation ☽"
          entry
-         (file+headline ,(expand-file-name "protein.org" org-directory) "daily logs")
-         "* protein for day %t
-| timestamp | source | protein (g) |
-|-----------+--------+-------------|
-|           |        |             |
-|           |        |             |
-|-----------+--------+-------------|
-| total     |        |             |
-#+TBLFM: @>$3 = vsum(@I..@-1)"
-         )))
+         (file+headline ,(expand-file-name "health.org" org-directory) "🌖")
+         "* %<%Y-%m-%d>\n:PROPERTIES:\n:START:%u\n:END:\n:")
 
+        ("j" "journal ☉"
+         entry
+         (file ,(expand-file-name "journal.org" org-directory))
+         "* %t\n** done / learned\n\n** watched / heard / read\n** misc\n")))
 
 (org-babel-do-load-languages
  'org-babel-load-languages '(

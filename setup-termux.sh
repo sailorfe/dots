@@ -33,7 +33,8 @@ packages() {
         python-pip \
         uv \
         lf \
-        fastfetch
+        fastfetch \
+        clang
 }
 
 filetree() {
@@ -85,9 +86,8 @@ EOF
 }
 
 mercurial() {
-    # for p314
-    echo "installing mercurial 7.2..."
-    python -m pip install --no-cache-dir "mercurial>=7.2"
+    echo "installing mercurial..."
+    CC=clang CXX=clang++ uv tool install mercurial
 }
 
 services() {
