@@ -46,7 +46,7 @@ set_prompt() {
   gitinfo=$(git_info)
   hginfo=$(hg_info)
 
-  if [ $(logname) = "sailorfe"  ]; then
+  if [ $(whoami) = "sailorfe"  ]; then
       fun_glyph=" %F{$FG_GLYPH}█▓▒░%f "
   else
       fun_glyph=" %F{$FG_GLYPH}➝%f "
