@@ -18,3 +18,6 @@ alias qtu="QT_AUTO_SCREEN_SCALE_FACTOR=0 QT_SCALE_FACTOR=1.5"
 
 # transmission-remote
 alias trem="transmission-remote -n transmission:transmission"
+
+# gtk themes
+alias xournalpp="GTK_THEME=$THEME xournalpp"
