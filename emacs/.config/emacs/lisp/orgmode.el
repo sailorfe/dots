@@ -115,7 +115,7 @@
         ("e" "event ♃"
          entry
          (file ,(expand-file-name "calendar.org" org-directory))
-         "* %?\nSCHEDULED: %^T\n")
+         "* %^T %^{title}\n%?")
 
         ("k" "knitting ♄"
          entry

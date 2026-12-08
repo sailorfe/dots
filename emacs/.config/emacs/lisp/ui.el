@@ -9,8 +9,7 @@
 
 (if (display-graphic-p)
     (progn
-      (scroll-bar-mode -1)
-      (tool-bar-mode -1)
+      (scroll-bar-mode -1) (tool-bar-mode -1)
       (menu-bar-mode -1)))
 
 (setq inhibit-startup-screen t)
@@ -174,6 +173,7 @@
 ;; locally developed
 (dolist (path '("~/p/lisp/kamakura"
                 "~/p/lisp/ulti"
+                "~/p/lisp/morioh"
                 "~/p/lisp/perona.el"))
   (when (file-exists-p path)
     (add-to-list 'load-path path)
@@ -184,6 +184,10 @@
   :no-require t)
 
 (use-package ulti
+  :straight nil
+  :no-require t)
+
+(use-package morioh
   :straight nil
   :no-require t)
 
@@ -215,7 +219,7 @@
 (load-theme
  (pcase (system-name)
    ("northblue" 'perona)
-   ("thousandsunny" 'ulti)
+   ("thousandsunny" 'morioh)
    ("minimerry"  'luna)
    (_ 'moonqueen))
  t)

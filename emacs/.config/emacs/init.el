@@ -14,6 +14,9 @@
 (require 'completion)
 (require 'orgmode)
 (require 'writing)
+
+;; private config
+(require 'caldav)
 (require 'email)
 
 ;;; init.el ends here
