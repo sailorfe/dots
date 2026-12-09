@@ -28,13 +28,13 @@
 
 (tab-bar-mode 1)
 
-(defun sailorfe/tab-new-dashboard ()
-  "Open a new tab and show the dashboard in it."
+(defun sailorfe/tab-new-org ()
+  "Open a new tab and show the org-agenda in it."
   (interactive)
   (tab-new)
-  (dashboard-open))
+  (org-agenda))
 
-(keymap-set tab-prefix-map "2" #'sailorfe/tab-new-dashboard)
+(keymap-set tab-prefix-map "2" #'sailorfe/tab-new-org)
 (keymap-set tab-prefix-map "l" #'tab-recent)
 
 ;; ======================================================================
@@ -62,8 +62,6 @@
 
 ;; trailing whitespace
 (setq-default show-trailing-whitespace t)
-(add-hook 'dashboard-mode-hook
-          (lambda () (setq show-trailing-whitespace nil)))
 
 ;; indentation guides
 (use-package indent-bars

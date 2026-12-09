@@ -64,14 +64,7 @@
       auto-revert-interval 30)
 
 ;; persistence
-(use-package desktop
-  :custom
-  (desktop-path (list emacs-state-dir))
-  (desktop-dirname emacs-state-dir)
-  (desktop-base-file-name "desktop.el")
-  (desktop-restore-eager 8)
-  :config
-  (desktop-save-mode 1))
+(recentf-mode 1)
 
 ;; SHELL PATH
 (use-package exec-path-from-shell
