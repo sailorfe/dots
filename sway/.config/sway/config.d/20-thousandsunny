@@ -12,6 +12,16 @@ exec_always kdeconnectd
 
 exec brightnessctl set 300
 
+# == display ==================================================================
+
+set $builtin "eDP-1"
+set $tv "HDMI-A-2"
+
+# == output ===================================================================
+
+output $builtin mode 1920x1080 bg $wall fill
+output $tv mode 3840x2160 bg $base solid_color
+
 # == swaybar ===================================================================
 
 bar {

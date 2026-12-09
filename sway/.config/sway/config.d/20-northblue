@@ -19,6 +19,10 @@ bar {
   status_command while ~/p/dots/sway/.config/sway/status.sh; do sleep 1; done
 }
 
+# == display ===================================================================
+
+output * mode 3840x2160 bg $wall fill
+
 # == workspaces ================================================================
 
 # -*- text editing -*-

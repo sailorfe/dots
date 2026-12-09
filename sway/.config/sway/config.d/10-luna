@@ -17,13 +17,6 @@ client.urgent           $red	    $red	    $text	$red	      $red
 client.placeholder      $base	    $base	    $text	$base	      $base
 client.background       $overlay
 
-# == display =============================================================
-
-set $builtin "eDP-1"
-set $tv "HDMI-A-2"
-
 # == output ==============================================================
 
-output $builtin mode 1920x1080 bg $surface solid_color
-# output $builtin mode 1920x1080 bg /home/sailorfe/m/img/wall/page009-crop.jpg fill
-output $tv mode 3840x2160 bg $base solid_color
+set $wall /home/sailorfe/m/img/wall/page009-crop.jpg

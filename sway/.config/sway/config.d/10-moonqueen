@@ -19,4 +19,4 @@ client.background       $overlay
 
 # == output ==============================================================
 
-output $builtin mode 1920x1080 bg /home/sailorfe/m/img/wall/poster4.jpg fill
+set $wall /home/sailorfe/m/img/wall/poster4.jpg
