@@ -214,13 +214,13 @@
   :config
   (add-to-list 'custom-theme-load-path (straight--build-dir "moonqueen")))
 
-(load-theme
- (pcase (system-name)
-   ("northblue" 'perona)
-   ("thousandsunny" 'morioh)
-   ("minimerry"  'luna)
-   (_ 'moonqueen))
- t)
+(let* ((env-theme (getenv "THEME"))
+       (theme-sym (if (and env-theme (not (string-empty-p (string-trim env-theme))))
+                      (intern (string-trim env-theme))
+                    'moonqueen)))
+  (message "THEME env var: '%s'" env-theme)
+  (message "Loading theme: %s" theme-sym)
+  (load-theme theme-sym t))
 
 (provide 'ui)
 ;;; ui.el ends here
