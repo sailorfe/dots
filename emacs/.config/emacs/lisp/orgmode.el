@@ -97,40 +97,47 @@
         ("VOID" . sailorfe-org-todo-void)))
 
 (setq org-capture-templates
-      `(("t" "task ♂"
-         entry
-         (file ,(expand-file-name "tasks.org" org-directory))
-         "* TODO %?\n%U\n%a\n")
-
-        ("h" "recurring ♀"
-         entry
-         (file ,org-default-notes-file)
-         "* TODO %?\n%U\n\n:PROPERTIES:\n:STYLE: habit\n:END:")
-
-        ("n" "quick note ☿"
+      `(
+        ("n" "quick note"
          entry
          (file ,org-default-notes-file)
          "* %U %?\n%a\n")
 
-        ("e" "event ♃"
+        ("t" "one-time task"
+         entry
+         (file ,(expand-file-name "tasks.org" org-directory))
+         "* TODO %?\n%U\n%a\n")
+
+        ("h" "recurring task"
+         entry
+         (file ,org-default-notes-file)
+         "* TODO %?\n%U\n\n:PROPERTIES:\n:STYLE: habit\n:END:")
+
+        ("e" "event"
          entry
          (file ,(expand-file-name "calendar.org" org-directory))
          "* %^T %^{title}\n%?")
 
-        ("k" "knitting ♄"
+        ("k" "knitting"
          entry
          (file ,(expand-file-name "knitting.org" org-directory))
          "* PROG %?\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: \n:YARN: \n:END:")
 
-        ("m" "lunation ☽"
+        ("m" "lunation"
          entry
          (file+headline ,(expand-file-name "health.org" org-directory) "🌖")
          "* %<%Y-%m-%d>\n:PROPERTIES:\n:START:%u\n:END:\n:")
 
-        ("j" "journal ☉"
+        ("d" "daily log"
          entry
-         (file ,(expand-file-name "journal.org" org-directory))
-         "* %t\n** done / learned\n\n** watched / heard / read\n** misc\n")))
+         (file+datetree ,(expand-file-name "journal.org" org-directory))
+         "* ** done / learned\n\n** watched / heard / read\n\n** misc\n")
+
+        ("b" "bookmark"
+         entry
+         (file+headline ,(expand-file-name "reference.org" org-directory) "bookmarks")
+         "* [[%^{url}][%^{title}]]\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n%?")
+        ))
 
 (org-babel-do-load-languages
  'org-babel-load-languages '(
