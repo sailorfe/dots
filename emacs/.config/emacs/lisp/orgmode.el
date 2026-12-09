@@ -122,10 +122,10 @@
          (file ,(expand-file-name "calendar.org" org-directory))
          "* %^T %^{title}\n%?")
 
-        ("k" "knitting"
+        ("k" "knitting project"
          entry
-         (file ,(expand-file-name "knitting.org" org-directory))
-         "* PROG %?\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: \n:YARN: \n:END:")
+         (file+headline ,(expand-file-name "knitting.org" org-directory) "projects")
+         "* PROG %^{title}\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: %^{needles}\n:YARN: %^{yarn}\nPATTERN} %^{pattern}END:")
 
         ("m" "lunation"
          entry
@@ -152,6 +152,7 @@
                              (lua . t)
                              )
  )
+
 
 (provide 'orgmode)
 ;;; orgmode.el ends here
