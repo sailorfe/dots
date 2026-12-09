@@ -3,15 +3,19 @@
 ;; Simple org-mode config for managing an existing markdown system with an org folder.
 
 ;;; Code:
+(defun sailorfe/in-termux ()
+  (file-directory-p "/data/data/com.termux/files/home"))
+
 (use-package org
   :straight (:type built-in)
   :ensure t
   :init
-  (setq org-directory (expand-file-name "~/d/org/"))
-
+  (setq org-directory
+        (if (sailorfe/in-termux)
+            "~/storage/shared/org/"
+          (expand-file-name "~/d/org/")))
   :config
   (setq org-agenda-files (list org-directory))
-
 
   (setq org-default-notes-file
         (expand-file-name "inbox.org" org-directory))
