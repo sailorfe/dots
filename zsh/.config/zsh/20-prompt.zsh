@@ -47,7 +47,7 @@ set_prompt() {
   hginfo=$(hg_info)
 
   if [ $(whoami) = "sailorfe"  ]; then
-      fun_glyph=" %F{$FG_GLYPH}█▓▒░%f "
+      fun_glyph=" %F{$FG_GLYPH}▓▒░%f "
   else
       fun_glyph=" %F{$FG_GLYPH}➝%f "
   fi
