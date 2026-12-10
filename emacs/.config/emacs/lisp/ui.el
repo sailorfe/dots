@@ -32,7 +32,7 @@
   "Open a new tab and show the org-agenda in it."
   (interactive)
   (tab-new)
-  (org-agenda))
+  (org-agenda-list))
 
 (keymap-set tab-prefix-map "2" #'sailorfe/tab-new-org)
 (keymap-set tab-prefix-map "l" #'tab-recent)
