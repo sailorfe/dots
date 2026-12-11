@@ -3,9 +3,6 @@
 ;; Simple org-mode config for managing an existing markdown system with an org folder.
 
 ;;; Code:
-(defun sailorfe/in-termux ()
-  (file-directory-p "/data/data/com.termux/files/home"))
-
 (use-package org
   :straight (:type built-in)
   :ensure t

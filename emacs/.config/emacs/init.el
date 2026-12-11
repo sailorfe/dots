@@ -6,6 +6,9 @@
 
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
+(defun sailorfe/in-termux ()
+  (file-directory-p "/data/data/com.termux/files/home"))
+
 (require 'bootstrap)
 (require 'paths)
 (require 'evil)
@@ -17,7 +20,9 @@
 
 ;; private config
 (require 'caldav)
-(require 'email)
+
+(unless (sailorfe/in-termux)
+  (require 'email))
 
 ;; startup
 (setq org-agenda-window-setup 'only-window)
