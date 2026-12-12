@@ -119,26 +119,28 @@
          (file ,(expand-file-name "calendar.org" org-directory))
          "* %^T %^{title}\n%?")
 
+        ("d" "daily log"
+         entry
+         (file+datetree ,(expand-file-name "journal.org" org-directory))
+         "* done / learned\n\n* watched / heard / read\n\n* misc\n")
+
+        ("b" "bookmark"
+         entry
+         (file+headline ,(expand-file-name "reference.org" org-directory) "bookmarks")
+         "* [[%^{url}][%^{title}]]\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n%?")
+
         ("k" "knitting project"
          entry
          (file+headline ,(expand-file-name "knitting.org" org-directory) "projects")
-         "* PROG %^{title}\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: %^{needles}\n:YARN: %^{yarn}\nPATTERN} %^{pattern}END:")
+         "* PROG %^{title}\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: %^{needles}\n:YARN: %^{yarn}\n:PATTERN: %^{pattern}:END:")
 
         ("m" "lunation"
          entry
          (file+headline ,(expand-file-name "health.org" org-directory) "🌖")
          "* %<%Y-%m-%d>\n:PROPERTIES:\n:START:%u\n:END:\n:")
 
-        ("d" "daily log"
-         entry
-         (file+datetree ,(expand-file-name "journal.org" org-directory))
-         "* ** done / learned\n\n** watched / heard / read\n\n** misc\n")
-
-        ("b" "bookmark"
-         entry
-         (file+headline ,(expand-file-name "reference.org" org-directory) "bookmarks")
-         "* [[%^{url}][%^{title}]]\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n%?")
-        ))
+        )
+      )
 
 (org-babel-do-load-languages
  'org-babel-load-languages '(
@@ -149,7 +151,6 @@
                              (lua . t)
                              )
  )
-
 
 (provide 'orgmode)
 ;;; orgmode.el ends here

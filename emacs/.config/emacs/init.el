@@ -20,6 +20,7 @@
 
 ;; private config
 (require 'caldav)
+(require 'feed)
 
 (unless (sailorfe/in-termux)
   (require 'email))
