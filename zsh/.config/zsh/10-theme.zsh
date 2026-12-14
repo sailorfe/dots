@@ -18,6 +18,9 @@ case "$(hostname)" in
       ;;
 esac
 
+if [ -d "/data/data/com.termux/files/home" ]; then
+    THEME=ulti
+fi
 
 export THEME
 export TERM_FONT_SIZE

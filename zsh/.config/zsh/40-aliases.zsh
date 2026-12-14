@@ -22,3 +22,8 @@ alias trel="watch -n 10 transmission-remote -n transmission:transmission -l"
 
 # gtk themes
 alias xournalpp="GTK_THEME=$THEME xournalpp"
+
+# emacs on termux
+if [ -d "/data/data/com.termux/files/home" ]; then
+    alias emux=" emacsclient -s "$PREFIX/var/run/emacs10290/server" -t"
+fi
