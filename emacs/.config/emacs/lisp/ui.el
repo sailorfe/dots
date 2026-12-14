@@ -146,7 +146,7 @@
       (set-frame-font
        (pcase (system-name)
          ("thousandsunny" "Cozette-11")
-         (_               "Cozette-20"))
+         (_               "Rec Mono Casual-18"))
        nil t)
       (dolist (font '("3270 Nerd Font" "nerd-icons"))
         (set-fontset-font t 'unicode (font-spec :family font) frame 'prepend)))))

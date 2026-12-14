@@ -21,13 +21,19 @@
   :config
   (setq markdown-fontify-code-blocks-natively t))
 
-(use-package pdf-tools
-  :defer t
-  :config
-  (pdf-loader-install)
-  (add-hook 'pdf-view-mode-hook #'pdf-view-roll-minor-mode))
+;; (use-package pdf-tools
+;;   :ensure t
+;;   :config
+;;   (pdf-loader-install)
+;;   (add-hook 'pdf-view-mode-hook #'pdf-view-roll-minor-mode))
 
-(add-to-list 'auto-mode-alist '("\\.pdf\\'" . pdf-view-mode))
+;; (add-to-list 'auto-mode-alist '("\\.pdf\\'" . pdf-view-mode))
+
+(setq TeX-view-program-selection
+      '((output-pdf "Zathura")))
+
+(setq TeX-view-program-list
+      '(("Zathura" "zathura %o")))
 
 (defun insert-iso-date-minutes ()
   "Insert the current local ISO 8601 timestamp, to the minute."

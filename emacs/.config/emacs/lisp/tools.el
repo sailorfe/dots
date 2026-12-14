@@ -59,5 +59,8 @@
 (use-package atomic-chrome)
 (atomic-chrome-start-server)
 
+;; uuidgen
+(use-package uuidgen)
+
 (provide 'tools)
 ;;; tools.el ends here
