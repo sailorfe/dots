@@ -33,6 +33,7 @@ call plug#begin(data_dir . '/plugged')
     Plug 'egghead:repos/git/perona.nvim.git', { 'rtp': 'extras/vim', 'as': 'perona' }
     Plug 'egghead:repos/git/luna.nvim.git', { 'rtp': 'extras/vim', 'as': 'luna' }
     Plug 'egghead:repos/git/moonqueen.nvim.git', { 'rtp': 'extras/vim', 'as': 'moonqueen' }
+    Plug 'egghead:repos/git/morioh/.git', { 'rtp': 'extras/vim', 'as': 'morioh' }
 call plug#end()
 
 " == editing =======================
