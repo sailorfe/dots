@@ -27,3 +27,6 @@ alias xournalpp="GTK_THEME=$THEME xournalpp"
 if [ -d "/data/data/com.termux/files/home" ]; then
     alias emux=" emacsclient -s "$PREFIX/var/run/emacs10290/server" -t"
 fi
+
+# i hate discord
+alias vesktop='vesktop --user-agent-os darwin --ozone-platform-hint=auto'
