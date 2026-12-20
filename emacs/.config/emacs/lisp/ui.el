@@ -81,11 +81,6 @@
   "Disable line numbers."
   (display-line-numbers-mode -1))
 
-;; --- web -------------------------------------------------------------
-
-(setq browse-url-browser-function 'browse-url-generic
-      browse-url-generic-program "qutebrowser")
-
 ;; --- mode hooks -------------------------------------------------------
 
 (add-hook 'doc-view-mode-hook #'sailorfe/disable-line-numbers)
@@ -116,9 +111,11 @@
   :init (mood-line-mode 1))
 
 ;; colorful-mode
-(use-package colorful-mode)
-(global-colorful-mode t)
-(set-face-attribute 'colorful-base nil :box nil)
+(use-package colorful-mode
+  :config
+  (colorful-mode 1)
+  (set-face-attribute 'colorful-base nil :box nil)
+  )
 
 ;; --- VCS sign column --------------------------------------------------
 
