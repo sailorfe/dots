@@ -22,7 +22,7 @@ set $menu bemenu-custom
 # == startup ===============================================================
 
 exec $term
-exec emacsclient -c
+#exec emacsclient -c
 exec swaybar
 exec fcitx5 -d
 
@@ -63,8 +63,6 @@ bindsym $mod+Shift+g exec slurp | grim -g - - | wl-copy
 bindsym $mod+g exec grim
 
 # scripts
-bindsym $mod+n exec menu-notes
-bindsym $mod+t exec menu-tarot
 bindsym $mod+u exec menu-astro
 bindsym $mod+m exec menu-emoji
 bindsym $mod+Shift+p exec menu-pass
