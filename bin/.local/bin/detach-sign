@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# usage:
+# detach-sign <keyid> <file>
+
+KEYID=$1
+FILE=$2
+
+FINGERPRINT=$(gpg --fingerprint --with-colons "$KEYID" | awk -F: '$1 == "fpr" {print $10}' | head -1)
+
+gpg --local-user "$FINGERPRINT" --armor --detach-sign $FILE
