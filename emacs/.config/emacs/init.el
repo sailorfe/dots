@@ -4,10 +4,14 @@
 
 ;;; Code:
 
-(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+;; ============================================================================
+;; paths
+;; ============================================================================
 
 (defun sailorfe/in-termux ()
   (file-directory-p "/data/data/com.termux/files/home"))
+
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
 (require 'bootstrap)
 (require 'paths)
@@ -17,24 +21,29 @@
 (require 'completion)
 (require 'orgmode)
 (require 'writing)
-
 ;; private config
 (require 'caldav)
 (require 'feed)
-
 (unless (sailorfe/in-termux)
   (require 'email))
 
+;; ============================================================================
 ;; startup
-(setq org-agenda-window-setup 'only-window)
+;; ============================================================================
 
+;; --- idc about daemon i think -----------------------------------------------
+(require 'server)
+(unless (server-running-p)
+  (server-start))
+
+;; --- agenda dashbaord -------------------------------------------------------
+(setq org-agenda-window-setup 'only-window)
 (setq initial-buffer-choice
       (lambda ()
         (org-agenda-list)
         (get-buffer "*Org Agenda*")))
 
 ;;; init.el ends here
-
 ;; Custom variables and faces
 (custom-set-variables
  ;; custom-set-variables was added by Custom.

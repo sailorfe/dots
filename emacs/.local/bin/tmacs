@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SESSION="tmacs"
+
+if [ -d "/data/data/com.termux/files/home" ]; then
+    COMMAND="emacs --debug-init -nw"
+else
+    COMMAND="emacs --debug-init"
+fi
+
+if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+    tmux new-session -d -s "$SESSION" "$COMMAND"
+fi
+
+exec tmux attach-session -t "$SESSION"
