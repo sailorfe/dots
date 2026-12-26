@@ -5,7 +5,18 @@
 
 ;;; Code:
 
-;; xdg
+;; ===========================================================================
+;; shell
+;; ===========================================================================
+
+(use-package exec-path-from-shell
+  :config
+  (exec-path-from-shell-initialize))
+
+;; ===========================================================================
+;; xdg directories
+;; ===========================================================================
+
 (defconst emacs-config-dir
   (expand-file-name "emacs/"
                     (or (getenv "XDG_CONFIG_HOME")
@@ -30,12 +41,12 @@
 (make-directory emacs-cache-dir t)
 (make-directory emacs-data-dir t)
 
-;; backups
-(let ((dir (expand-file-name "backups/" emacs-state-dir)))
-  (make-directory dir t)
-  (setq backup-directory-alist `(("." . ,dir))))
+;; ===========================================================================
+;; persistence
+;; ===========================================================================
 
-;; auto-save
+;; -- auto-save --------------------------------------------------------------
+
 (let ((dir (expand-file-name "auto-save/" emacs-state-dir)))
   (make-directory dir t)
   (setq auto-save-file-name-transforms
@@ -44,10 +55,22 @@
 (setq auto-save-list-file-prefix
       (expand-file-name "auto-save/sessions-" emacs-state-dir))
 
-;; don't create .#foo lock files
-(setq create-lockfiles nil)
+;; -- backups ---------------------------------------------------------------
 
-;; persistent state
+(let ((dir (expand-file-name "backups/" emacs-state-dir)))
+  (make-directory dir t)
+  (setq backup-directory-alist `(("." . ,dir))))
+
+;; -- desktop ---------------------------------------------------------------
+
+(setq desktop-path
+      (list (expand-file-name "desktop/" emacs-state-dir)))
+
+(make-directory (expand-file-name "desktop/" emacs-state-dir) t)
+
+(desktop-save-mode 1)
+
+;; -- state ------------------------------------------------------------------
 (setq bookmark-default-file
       (expand-file-name "bookmarks.el" emacs-state-dir)
       project-list-file
@@ -55,21 +78,22 @@
       recentf-save-file
       (expand-file-name "recentf.el" emacs-state-dir))
 
-;; read changes from disk faster
+(recentf-mode 1)
+
+;; ===========================================================================
+;; file behavior
+;; ===========================================================================
+
+;; -- lock files -------------------------------------------------------------
+(setq create-lockfiles nil)
+
+;; -- auto-revert -----------------------------------------------------------
 (global-auto-revert-mode 1)
 
 (setq auto-revert-verbose nil
       auto-revert-check-vc-info t
       auto-revert-avoid-polling-method 'watch
       auto-revert-interval 30)
-
-;; persistence
-(recentf-mode 1)
-
-;; SHELL PATH
-(use-package exec-path-from-shell
-  :config
-  (exec-path-from-shell-initialize))
 
 (provide 'paths)
 ;;; paths.el ends here
