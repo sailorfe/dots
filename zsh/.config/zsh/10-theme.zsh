@@ -7,8 +7,8 @@ case "$(hostname)" in
     FONT_PANGO="Cozette 16"
     ;;
   thousandsunny)
-    THEME=ulti
-    TERM_FONT_SIZE=11.0
+    THEME=morioh
+    TERM_FONT_SIZE=10.0
     FONT_PANGO="Cozette 11"
     ;;
   minimerry)
