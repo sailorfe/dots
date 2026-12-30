@@ -18,7 +18,11 @@
   :config
   (add-to-list 'eglot-server-programs
                '((sh-mode bash-ts-mode)
-                 . ("bash-language-server" "start"))))
+                 . ("bash-language-server" "start")))
+  ;; trying this due to eglot file watch limit
+  ;; https://www.jamescherti.com/emacs-eglot-performance/
+  (setq eglot-autoshutdown t)
+  )
 
 (add-hook 'eglot-managed-mode-hook (lambda () (eglot-inlay-hints-mode -1)))
 
