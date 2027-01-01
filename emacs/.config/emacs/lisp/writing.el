@@ -5,16 +5,13 @@
 
 ;;; Code:
 (use-package olivetti
-  :hook (text-mode . olivetti-mode)
+  :hook ((org-mode . olivetti-mode)
+         (markdown-mode . olivetti-mode))
   :config
-  (add-hook 'olivetti-mode-hook (lambda () (setq-local olivetti-body-width 110))))
-
-(defun ensure-visual-line-mode-after-olivetti ()
-  "Ensure visual-line-mode is enabled if olivetti-mode is turned off."
-  (unless olivetti-mode
-    (visual-line-mode 1)))
-
-(add-hook 'olivetti-mode-hook 'ensure-visual-line-mode-after-olivetti)
+  (add-hook 'olivetti-mode-hook
+            (lambda ()
+              (setq-local olivetti-body-width 110)
+              (visual-line-mode 1))))
 
 (use-package markdown-mode
   :mode ("\\.md\\'" . gfm-mode)
