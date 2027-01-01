@@ -13,11 +13,10 @@
   (setq evil-want-C-u-scroll t)
   (setq evil-want-C-d-scroll t)
   (setq evil-disable-insert-state-bindings t)
-  :config
-  (evil-mode 1)
-  :custom
   (setq evil-ex-search-case 'smart)
-  (setq case-fold-search t))
+  (setq case-fold-search t)
+  :config
+  (evil-mode 1))
 
 ;; (global-set-key (kbd "<escape>") #'keyboard-escape-quit)
 ;; trying to use C-g more!
