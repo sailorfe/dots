@@ -132,25 +132,28 @@
         ("k" "knitting project"
          entry
          (file+headline ,(expand-file-name "knitting.org" org-directory) "projects")
-         "* PROG %^{title}\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: %^{needles}\n:YARN: %^{yarn}\n:PATTERN: %^{pattern}:END:")
+         "* PROG %^{title}\n:PROPERTIES:\n:STARTED: %U\n:NEEDLES: %^{needles}\n:YARN: %^{yarn}\n:PATTERN: %^{pattern}\n:END:")
 
         ("m" "lunation"
          entry
          (file+headline ,(expand-file-name "health.org" org-directory) "🌖")
-         "* %<%Y-%m-%d>\n:PROPERTIES:\n:START:%u\n:END:\n:")
+         "* %<%Y-%m-%d>\n:PROPERTIES:\n:START: %u\n:END:\n:")
 
         )
       )
 
-(org-babel-do-load-languages
- 'org-babel-load-languages '(
-                             (C . t)
-                             (python . t)
-                             (shell . t)
-                             (emacs-lisp . t)
-                             (lua . t)
-                             )
- )
+;; don't scan for blocked tasks on every agenda build
+(setq org-agenda-dim-blocked-tasks nil)
+
+;; load babel backends on first source-block run, not at startup
+(defun sailorfe/org-babel-setup (&rest _)
+  (advice-remove 'org-babel-execute-src-block #'sailorfe/org-babel-setup)
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((C . t) (python . t) (shell . t) (emacs-lisp . t) (lua . t))))
+
+(with-eval-after-load 'ob-core
+  (advice-add 'org-babel-execute-src-block :before #'sailorfe/org-babel-setup))
 
 (provide 'orgmode)
 ;;; orgmode.el ends here
