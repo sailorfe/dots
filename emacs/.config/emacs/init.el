@@ -8,6 +8,12 @@
 ;; paths
 ;; ============================================================================
 
+(add-hook 'emacs-startup-hook
+          (lambda ()
+            (message "startup time: %.2fs, %d GCs"
+                     (float-time (time-since before-init-time))
+                     gcs-done)))
+
 (defun sailorfe/in-termux ()
   (file-directory-p "/data/data/com.termux/files/home"))
 
@@ -24,6 +30,7 @@
 ;; private config
 (require 'caldav)
 (require 'feed)
+
 (unless (sailorfe/in-termux)
   (require 'email))
 
