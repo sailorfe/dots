@@ -1,7 +1,7 @@
-;;; early.init.el --- sailorfe's Emacs configuration -*- lexical-binding: t; -*-
+;;; early-init.el --- sailorfe's Emacs configuration -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; None!
+;; Runs before packages and the first frame.
 
 ;;; Code:
 
@@ -17,25 +17,31 @@
 
 (add-hook 'emacs-startup-hook
           (lambda ()
-            (setq gc-cons-threshold (* 16 1024 1024)
+            (setq gc-cons-threshold (* 64 1024 1024)
                   gc-cons-percentage 0.1)))
 
-;; file-name-handler-alist is consulted on every require/load for
-;; TRAMP, compressed files, etc. None of that matters while loading
-;; our own config, so blank it out and restore it after.
+;; file-name-handler-alist is consulted on every require/load.
+;; blank it during init, then restore it before desktop reopens files
+;; (depth -100 runs first), keeping anything added in the meantime.
 (defvar sailorfe/file-name-handler-alist-backup file-name-handler-alist)
 (setq file-name-handler-alist nil)
-(add-hook 'emacs-startup-hook
+(add-hook 'after-init-hook
           (lambda ()
-            (setq file-name-handler-alist sailorfe/file-name-handler-alist-backup)))
+            (setq file-name-handler-alist
+                  (delete-dups (append file-name-handler-alist
+                                       sailorfe/file-name-handler-alist-backup))))
+          -100)
 
-;; skip the redundant frame resize recomputation each `use-package'
-;; form can trigger, and don't bother rendering menu/tool/scroll bars
-;; before we explicitly turn them off in ui.el
-(setq frame-inhibit-implied-resize t)
+;; bigger reads from subprocesses (LSP servers)
+(setq read-process-output-max (* 4 1024 1024))
+
+;; don't draw bars just to remove them
 (push '(menu-bar-lines . 0) default-frame-alist)
 (push '(tool-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars) default-frame-alist)
 
-(provide 'early-init.el)
+(setq frame-inhibit-implied-resize t
+      inhibit-compacting-font-caches t
+      native-comp-async-report-warnings-errors 'silent)
+
 ;;; early-init.el ends here
