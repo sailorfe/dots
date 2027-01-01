@@ -5,6 +5,8 @@
 
 ;;; Code:
 
+(setq straight-check-for-modifications '(check-on-save find-when-checking))
+
 ;; bootstrap straight.el
 (defvar bootstrap-version)
 (let ((bootstrap-file
