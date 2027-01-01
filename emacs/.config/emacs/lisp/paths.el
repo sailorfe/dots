@@ -10,6 +10,11 @@
 ;; ===========================================================================
 
 (use-package exec-path-from-shell
+  ;; only for gui emacs!
+  :if (and (not (sailorfe/in-termux))
+           (or (daemonp) (display-graphic-p)))
+  :init
+  (setq exec-path-from-shell-arguments '("-l")) ; no slow interactive shell
   :config
   (exec-path-from-shell-initialize))
 
@@ -68,6 +73,9 @@
 
 (make-directory (expand-file-name "desktop/" emacs-state-dir) t)
 
+;; restore 5 buffers, the rest when idle
+(setq desktop-restore-eager 5
+      desktop-lazy-verbose nil)
 (desktop-save-mode 1)
 
 ;; -- state ------------------------------------------------------------------
@@ -91,8 +99,8 @@
 (global-auto-revert-mode 1)
 
 (setq auto-revert-verbose nil
-      auto-revert-check-vc-info t
-      auto-revert-avoid-polling-method 'watch
+      auto-revert-check-vc-info nil
+      auto-revert-avoid-polling t
       auto-revert-interval 30)
 
 (provide 'paths)
