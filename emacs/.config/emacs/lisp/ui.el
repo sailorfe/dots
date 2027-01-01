@@ -60,6 +60,14 @@
 ;; cursor line
 (global-hl-line-mode +1)
 
+;; redisplay
+(setq-default bidi-paragraph-direction 'left-to-right)
+(setq bidi-inhibit-bpa t
+      redisplay-skip-fontification-on-input t
+      fast-but-imprecise-scrolling t
+      jit-lock-defer-time 0)
+(global-so-long-mode 1)
+
 ;; trailing whitespace
 (setq-default show-trailing-whitespace t)
 
@@ -73,7 +81,6 @@
 
 ;; --- line numbers -----------------------------------------------------
 
-(use-package display-line-numbers)
 (setq display-line-numbers-type t)
 (global-display-line-numbers-mode 1)
 
@@ -87,20 +94,20 @@
 (add-hook 'pdf-view-mode-hook #'sailorfe/disable-line-numbers)
 
 (add-hook 'prog-mode-hook
-          (lambda () (setq display-line-numbers-type 'relative)))
-
-(add-hook 'text-mode-hook
-          (lambda () (setq display-line-numbers-type t)))
+          (lambda () (setq-local display-line-numbers-type 'relative)))
 
 (add-hook 'eww-mode-hook
           (lambda ()
             (setq-local buffer-face-mode-face 'fixed-pitch)
-            (buffer-face-mode t))
-          #'sailorfe/disable-line-numbers)
-;; (setq browse-url-browser-function 'browse-url-eww)
+            (buffer-face-mode t)))
+(add-hook 'eww-mode-hook #'sailorfe/disable-line-numbers)
 
-(add-hook 'vterm-mode-hook #'sailorfe/disable-line-numbers
-          (lambda () (display-fill-column-indicator-mode -1)))
+(add-hook 'vterm-mode-hook #'sailorfe/disable-line-numbers)
+(add-hook 'vterm-mode-hook
+          (lambda ()
+            (display-fill-column-indicator-mode -1)
+            (setq-local show-trailing-whitespace nil)
+            (setq-local global-hl-line-mode nil)))
 
 ;; prettier dired
 (use-package diredfl)
@@ -112,8 +119,9 @@
 
 ;; colorful-mode
 (use-package colorful-mode
+  ;; idk if this is hte right selection
+  :hook ((css-mode css-ts-mode html-mode conf-mode json-mode) . colorful-mode)
   :config
-  (colorful-mode 1)
   (set-face-attribute 'colorful-base nil :box nil)
   )
 
@@ -127,8 +135,7 @@
          (dired-mode . diff-hl-dired-mode)
          (magit-post-refresh . diff-hl-magit-post-refresh))
   :config
-  (diff-hl-margin-mode 1)
-  (diff-hl-flydiff-mode 1))
+  (diff-hl-margin-mode 1))
 
 ;; =======================================================================
 ;; ⋆ ˚｡⋆ aesthetics ⋆ ˚｡⋆
@@ -153,17 +160,12 @@
   (sailorfe/setup-fonts))
 
 (use-package nerd-icons
+  :defer t
   :config
   (setq nerd-icons-scale-factor 0.8)
   (setq nerd-icons-default-adjust 0.2))
 
 ;; --- themes -----------------------------------------------------------
-
-(add-to-list 'load-path "~/p/lisp/ultramarine")
-
-(use-package ultramarine
-  :straight nil
-  :no-require t)
 
 ;; locally developed
 (dolist (path '("~/p/lisp/kamakura"
@@ -171,24 +173,7 @@
                 "~/p/lisp/morioh"
                 "~/p/lisp/perona.el"))
   (when (file-exists-p path)
-    (add-to-list 'load-path path)
-    (add-to-list 'custom-theme-load-path path)))
-
-(use-package perona
-  :straight nil
-  :no-require t)
-
-(use-package ulti
-  :straight nil
-  :no-require t)
-
-(use-package morioh
-  :straight nil
-  :no-require t)
-
-(use-package kamakura
-  :straight nil
-  :no-require t)
+    (add-to-list 'custom-theme-load-path (expand-file-name path))))
 
 ;; "done"
 (use-package luna
