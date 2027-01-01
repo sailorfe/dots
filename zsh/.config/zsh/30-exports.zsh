@@ -3,6 +3,8 @@ source $HOME/.profile
 
 export GPG_TTY=$(tty)
 
+export HOSTNAME=$(hostname)
+
 # xdg dirs
 export XDG_CACHE_HOME=$HOME/.local/cache
 export XDG_CONFIG_HOME=$HOME/.config
