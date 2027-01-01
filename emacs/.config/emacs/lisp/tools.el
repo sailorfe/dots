@@ -8,7 +8,7 @@
 ;;; --- eww ------------------------------------------------------------
 
 (use-package eww
-  :ensure nil
+  :straight (:type built-in)
   :defer t
   :init
   (setq eww-search-prefix
@@ -107,8 +107,10 @@
   (popper-echo-mode +1)) ; for echo area hints
 
 ;; discord RP
-(use-package elcord)
-(elcord-mode)
+(use-package elcord
+  :if (not (sailorfe/in-termux))
+  :defer 3
+  :config (elcord-mode 1))
 
 ;; --- custom commands --------------------------------------------------
 
@@ -121,6 +123,7 @@
 
 ;; vterm project viewer
 (use-package project
+  :straight (:type built-in)
   :bind
   (:map project-prefix-map
         ("t" . sailorfe/project-vterm))
@@ -137,11 +140,13 @@
 
 
 ;; --- ghosttext -------------------------------------------------------
-(use-package atomic-chrome)
-(atomic-chrome-start-server)
+(use-package atomic-chrome
+  :defer 3
+  :config (atomic-chrome-start-server))
 
 ;; uuidgen
-(use-package uuidgen)
+(use-package uuidgen
+  :defer t)
 
 (provide 'tools)
 ;;; tools.el ends here
