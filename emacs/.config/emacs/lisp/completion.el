@@ -8,37 +8,25 @@
 ;; lsp
 
 (use-package eglot
-  :ensure nil
-  :hook
-  ((c-mode . eglot-ensure)
-   (c-ts-mode . eglot-ensure)
-   (python-mode . eglot-ensure)
-   (sh-mode . eglot-ensure)
-   (lisp-mode . eglot-ensure))
+  :straight (:type built-in)
+  :hook (((c-mode c-ts-mode python-mode python-ts-mode
+                  sh-mode bash-ts-mode lua-mode lua-ts-mode)
+          . eglot-ensure))
+  :init
+  (setq eglot-autoshutdown t
+        eglot-sync-connect nil                       ; never block on connect
+        eglot-events-buffer-size 0                   ; no JSON logging (old name)
+        eglot-events-buffer-config '(:size 0 :format short)) ; (new name)
   :config
-  (add-to-list 'eglot-server-programs
-               '((sh-mode bash-ts-mode)
-                 . ("bash-language-server" "start")))
-  ;; trying this due to eglot file watch limit
-  ;; https://www.jamescherti.com/emacs-eglot-performance/
-  (setq eglot-autoshutdown t)
-  )
-
-(add-hook 'eglot-managed-mode-hook (lambda () (eglot-inlay-hints-mode -1)))
+  ;; never request these at all
+  (dolist (cap '(:inlayHintProvider :documentHighlightProvider))
+    (add-to-list 'eglot-ignored-server-capabilities cap)))
 
 (use-package lua-mode
-  :ensure t
-  :mode "\\.lua\\'"
-  :hook ((lua-mode . eglot-ensure)
-         (lua-ts-mode . eglot-ensure))
-  :config
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '(lua-mode . ("lua-language-server")))
-    (add-to-list 'eglot-server-programs
-                 '(lua-ts-mode . ("lua-language-server")))))
+  :mode "\\.lua\\'")
 
-(use-package csv-mode)
+(use-package csv-mode
+  :defer t)
 
 ;; formatting
 
@@ -61,7 +49,6 @@
   (marginalia-mode))
 
 (use-package consult
-  :config
   :bind (
          ("C-x b" . consult-buffer)
          ("C-x C-r" . consult-recent-file)
@@ -72,12 +59,15 @@
   (global-corfu-mode)
   :custom
   (corfu-auto t)
+  (corfu-auto-delay 0.25)
+  (corfu-auto-prefix 3)
+  (text-mode-ispell-word-completion nil)
   (corfu-cycle t))
 
 (use-package yasnippet
   :hook (prog-mode . yas-minor-mode))
 
-;; spellling
+;; spelling
 
 (use-package jinx
   ;; requires libenchant-dev (debian) enchant2-dev (alpine)
